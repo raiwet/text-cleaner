@@ -1,0 +1,29 @@
+{
+	"id": "/text-cleaner/",
+	"name": "Text Cleaner",
+	"short_name": "Text Cleaner",
+	"description": "Trim, change case and tidy up text, right on your device.",
+	"start_url": "/text-cleaner/",
+	"scope": "/text-cleaner/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#1b7a46",
+	"icons": [
+		{
+			"src": "icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
