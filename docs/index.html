@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+	Text Cleaner: raiwet.ca/text-cleaner/
+	Trims, changes capitals, fixes characters, sorts lists, and finds and replaces.
+
+	Everything happens on your device. Text is never sent or saved, and the
+	Content-Security-Policy below stops the page from making data requests.
+
+	To add a button: write what it does in `actions`, then add a <button> with
+	the same name in data-do.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Text Cleaner</title>
+		<meta name="description" content="Trim, change case and tidy up text, right on your device.">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="icon.svg">
+		<link rel="apple-touch-icon" href="icon.png">
+		<link rel="stylesheet" href="/assets/tools/2026-12/scroll.css">
+		<link rel="stylesheet" href="/assets/tools/2026-12/tool.css">
+		<link rel="stylesheet" href="/assets/tools/2026-12/popup.css">
+		<script defer src="/assets/tools/2026-12/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="style.css">
+		<script src="/assets/tools/2026-12/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="icon.svg" alt="">
+			<h1>Text Cleaner</h1>
+
+			<div class="editor">
+				<label for="text">Your text</label>
+				<textarea id="text" placeholder="Paste or type something" spellcheck="false"></textarea>
+				<p class="counts muted" id="counts"></p>
+
+			</div>
+			<div class="side">
+				<div class="sticky">
+					<div class="row">
+						<button type="button" class="main" id="quick" data-do="quick">Quick clean</button>
+						<button type="button" id="copy">Copy</button>
+					</div>
+					<div class="row">
+						<button type="button" id="undo" disabled>Undo</button>
+						<button type="button" id="redo" disabled>Redo</button>
+						<button type="button" id="paste">Paste</button>
+						<button type="button" id="clear">Clear</button>
+					</div>
+				</div>
+				<p class="status" id="status" role="status"></p>
+
+				<div class="groups">
+					<fieldset class="group">
+						<legend>Spaces and lines</legend>
+						<div class="choices">
+							<button type="button" data-do="trim">Trim</button>
+							<button type="button" data-do="spaces">Single spaces</button>
+							<button type="button" data-do="tabs">Tabs to spaces</button>
+							<button type="button" data-do="noblank">Remove blank lines</button>
+							<button type="button" data-do="oneblank">One blank line at most</button>
+							<button type="button" data-do="unwrap">Join broken lines</button>
+							<button type="button" data-do="oneline">All on one line</button>
+							<button type="button" data-do="nospaces">Remove all spaces</button>
+						</div>
+					</fieldset>
+
+					<fieldset class="group">
+						<legend>Capitals</legend>
+						<div class="choices">
+							<button type="button" data-do="sentence">Sentence case</button>
+							<button type="button" data-do="title">Title Case</button>
+							<button type="button" data-do="lower">lowercase</button>
+							<button type="button" data-do="upper">UPPERCASE</button>
+							<button type="button" data-do="swap">sWAP cASE</button>
+							<button type="button" data-do="camel">camelCase</button>
+							<button type="button" data-do="snake">snake_case</button>
+							<button type="button" data-do="kebab">kebab-case</button>
+						</div>
+					</fieldset>
+
+					<fieldset class="group">
+						<legend>Characters</legend>
+						<div class="choices">
+							<button type="button" data-do="hidden">Remove hidden characters</button>
+							<button type="button" data-do="straight">Straight quotes and dashes</button>
+							<button type="button" data-do="curly">Curly quotes and dashes</button>
+							<button type="button" data-do="accents">Remove accents</button>
+							<button type="button" data-do="emoji">Remove emoji</button>
+							<button type="button" data-do="punctuation">Remove punctuation</button>
+							<button type="button" data-do="numbers">Remove numbers</button>
+							<button type="button" data-do="html">Remove HTML</button>
+							<button type="button" data-do="markdown">Remove Markdown</button>
+						</div>
+					</fieldset>
+
+					<fieldset class="group">
+						<legend>Lists</legend>
+						<div class="choices">
+							<button type="button" data-do="sort">Sort A to Z</button>
+							<button type="button" data-do="unsort">Sort Z to A</button>
+							<button type="button" data-do="dedupe">Remove duplicates</button>
+							<button type="button" data-do="reverse">Reverse order</button>
+							<button type="button" data-do="shuffle">Shuffle</button>
+							<button type="button" data-do="number">Number the lines</button>
+							<button type="button" data-do="bullet">Add bullets</button>
+							<button type="button" data-do="unbullet">Remove bullets and numbers</button>
+							<button type="button" data-do="commas">Lines to commas</button>
+							<button type="button" data-do="lines">Commas to lines</button>
+						</div>
+					</fieldset>
+
+					<form class="group" id="replace-form">
+						<div class="replace">
+							<div><label for="find">Find</label><input id="find" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+							<div><label for="with">Replace with</label><input id="with" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+						</div>
+						<div class="ticks">
+							<button>Replace all</button>
+							<label class="tick"><input type="checkbox" id="case"> Match capitals</label>
+							<label class="tick"><input type="checkbox" id="regex"> Pattern (regex)</label>
+						</div>
+					</form>
+				</div>
+
+			</div>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" class="two-col" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How it works</h3>
+						<p>Each button changes the text in the box, and you can use as many as you like. Undo takes you back a step at a time.</p>
+						<p>To change only part of the text, select it first.</p>
+					</section>
+					<section class="part">
+						<h3>Quick clean</h3>
+						<p>The usual fixes in one tap: removes hidden characters, spaces at the ends of lines, double spaces and extra blank lines.</p>
+					</section>
+					<section class="part">
+						<h3>Some that need explaining</h3>
+						<dl>
+							<dt>Join broken lines</dt><dd>For text copied from PDFs and emails, where every line ends early. Paragraphs, lists and blank lines stay.</dd>
+							<dt>Remove hidden characters</dt><dd>Invisible ones that come along when you copy from websites and cause odd problems, like zero-width spaces.</dd>
+							<dt>Sentence and Title Case</dt><dd>Words in all capitals, like NASA, stay that way unless everything is in capitals. Sentence case can't recognize names, so check those.</dd>
+							<dt>Lines to commas</dt><dd>Turns a column from a spreadsheet into a list like <code>a, b, c</code>.</dd>
+							<dt>Pattern (regex)</dt><dd>For advanced searches, like <code>\d+</code> for any number. In the replacement, <code>$1</code> is the first group, <code>\n</code> a new line and <code>\t</code> a tab.</dd>
+						</dl>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. Your text is never sent or saved, so it's gone when you close the page.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="clean.js"></script>
+
+		<script src="app.js"></script>
+	</body>
+</html>
