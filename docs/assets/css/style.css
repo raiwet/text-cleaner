@@ -1,4 +1,6 @@
 /* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
 :where(html) { --brand: #1b7a46; }
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #5fd394; } }
 #text { min-height: 7.5rem; max-height: 60vh; }
@@ -17,4 +19,6 @@
 	.groups { columns: 2; column-gap: 2.5rem; margin-top: 2.2rem; }
 	.groups .group { break-inside: avoid; margin: 0 0 1.6rem; }
 	.status:empty { display: none; }
+}
+
 }
