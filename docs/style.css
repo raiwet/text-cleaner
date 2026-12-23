@@ -9,9 +9,9 @@
 .group { margin: 1.6rem 0 0 !important; }
 .group .choices button { min-height: 42px; padding: 0.3rem 1rem; font-weight: 400; }
 .replace { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.7rem; }
-.tick { display: flex !important; align-items: center; gap: 0.5rem; margin: 0 !important; font-weight: 400 !important; }
-.tick input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--brand); }
-.ticks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
+.check { display: flex !important; align-items: center; gap: 0.5rem; margin: 0 !important; font-weight: 400 !important; }
+.check input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--brand); }
+.checks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
 /* On a computer: the text across the top, a few lines tall and growing as it fills; the buttons in two columns below */
 @media (min-width: 960px) {
 	main.tool { max-width: calc(900px + 50px); }
