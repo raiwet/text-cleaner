@@ -1,0 +1,11 @@
+{
+	"name": "text-cleaner",
+	"private": true,
+	"description": "Tests for the Text Cleaner (the tool itself is plain files in docs/, served by GitHub Pages)",
+	"scripts": {
+		"test": "playwright test"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1"
+	}
+}
