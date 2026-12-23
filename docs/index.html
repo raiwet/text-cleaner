@@ -61,7 +61,7 @@
 			<div class="side">
 				<div class="sticky">
 					<div class="row">
-						<button type="button" class="main" id="quick" data-do="quick">Quick clean</button>
+						<button type="button" class="main" id="quick-clean" data-do="quick">Quick clean</button>
 						<button type="button" id="copy">Copy</button>
 					</div>
 					<div class="row">
@@ -135,13 +135,13 @@
 
 					<form class="group" id="replace-form">
 						<div class="replace">
-							<div><label for="find">Find</label><input id="find" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
-							<div><label for="with">Replace with</label><input id="with" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+							<div><label for="find-text">Find</label><input id="find-text" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+							<div><label for="replace-with">Replace with</label><input id="replace-with" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 						</div>
 						<div class="checks">
 							<button>Replace all</button>
-							<label class="check"><input type="checkbox" id="case"> Match capitals</label>
-							<label class="check"><input type="checkbox" id="regex"> Pattern (regex)</label>
+							<label class="check"><input type="checkbox" id="match-case"> Match capitals</label>
+							<label class="check"><input type="checkbox" id="use-regex"> Pattern (regex)</label>
 						</div>
 					</form>
 				</div>
