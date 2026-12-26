@@ -4,6 +4,12 @@ Tidies pasted text: spaces, line breaks, capitals, quotes, lists, and find and r
 
 Live at **[raiwet.ca/text-cleaner](https://raiwet.ca/text-cleaner/)**, served by GitHub Pages from `docs/`.
 
+## Before relying on it
+
+- **Sentence case can't tell names,** so check those.
+- **Joining broken lines is a guess** at which line breaks were meant. Read it over, most of all with tables, addresses and poems.
+- **Nothing's saved.** The text is gone when the page closes.
+
 ## Files
 
 | File | What it is |
